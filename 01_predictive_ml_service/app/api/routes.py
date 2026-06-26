@@ -6,6 +6,7 @@ from fastapi import APIRouter, HTTPException, Request
 
 from app.schemas.request import BatchPredictionRequest, PredictionRequest
 from app.schemas.response import BatchPredictionResponse, ModelInfoResponse, PredictionResponse
+from src.inference.predict import ModelNotFoundError
 
 router = APIRouter(prefix="", tags=["predictions"])
 
@@ -17,8 +18,12 @@ async def predict(request: Request, body: PredictionRequest) -> PredictionRespon
     try:
         result = service.predict(body.features)
         return PredictionResponse(**result)
-    except Exception as exc:
+    except ModelNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except (ValueError, KeyError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=str(exc)) from exc
 
 
 @router.post("/batch_predict", response_model=BatchPredictionResponse)
@@ -29,6 +34,8 @@ async def batch_predict(request: Request, body: BatchPredictionRequest) -> Batch
         results = service.batch_predict(body.records)
         predictions = [PredictionResponse(**r) for r in results]
         return BatchPredictionResponse(predictions=predictions, count=len(predictions))
+    except ModelNotFoundError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:

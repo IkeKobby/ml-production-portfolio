@@ -1,24 +1,25 @@
 # Project Plan — Predictive ML Service
 
-## Phase 1: Baseline Model
-- [ ] Add real dataset (or expand sample data)
-- [ ] Complete preprocessing and feature engineering
-- [ ] Train logistic regression baseline
-- [ ] Unit tests for metrics and validation
+## Phase 1: Baseline Model — DONE (v0.2)
+- [x] Synthetic dataset generator (2000 rows)
+- [x] Complete preprocessing and feature engineering
+- [x] Train logistic regression + random forest baselines
+- [x] Unit tests for metrics and validation
 
-## Phase 2: Production API
-- [ ] Load trained model in `PredictionService`
+## Phase 2: Production API — IN PROGRESS
+- [x] Load trained model in `PredictionService`
 - [ ] Harden request validation against feature schema
-- [ ] Integration tests for all endpoints
+- [x] Integration tests for all endpoints
 - [ ] Docker image and health checks
 
 ## Phase 3: Model Registry
 - [ ] MLflow experiment tracking
 - [ ] Register and version models
 - [ ] Stage transitions (Staging → Production)
-- [ ] `GET /model_info` with version metadata
+- [x] `GET /model_info` with version metadata
 
-## Phase 4: Monitoring
+## Phase 4: Monitoring — STARTED
+- [x] Lightweight drift reports (row count, missingness, mean shift)
 - [ ] Evidently drift reports
 - [ ] Scheduled monitoring script (cron / GitHub Actions)
 - [ ] Alert integration (Slack/email)
@@ -35,6 +36,6 @@
 - [ ] Cloud deployment (optional)
 
 ## Phase 7: Resume-Ready Polish
-- [ ] Complete MODEL_CARD.md and DATA_CARD.md with real metrics
+- [x] Complete MODEL_CARD.md and DATA_CARD.md with real metrics
 - [ ] Demo script and architecture diagram
 - [ ] Document latency benchmarks and subgroup fairness analysis

@@ -50,20 +50,25 @@ secrets/
 !**/data/interim/.gitkeep
 !**/data/processed/.gitkeep
 !**/data/sample/
-**/models/*
+# Models - ignore artifacts, keep directory structure (.gitkeep)
+**/models/**/*.joblib
+**/models/**/metadata.json
+**/models/champion/*
+!**/models/champion/.gitkeep
 !**/models/.gitkeep
-
-# Reports & logs
-**/reports/figures/*
-**/reports/model_reports/*
-**/reports/monitoring_reports/*
-!**/reports/figures/.gitkeep
-!**/reports/model_reports/.gitkeep
-!**/reports/monitoring_reports/.gitkeep
+*.joblib
 *.log
 logs/
 mlruns/
 .mlflow/
+
+# Reports (keep structure, ignore generated JSON)
+**/reports/figures/*
+!**/reports/figures/.gitkeep
+**/reports/model_reports/*
+!**/reports/model_reports/.gitkeep
+**/reports/monitoring_reports/*
+!**/reports/monitoring_reports/.gitkeep
 
 # IDE
 .idea/
