@@ -1,0 +1,42 @@
+name: Documentation Task
+description: Improve README, model card, architecture, or other docs
+title: "[Docs]: "
+labels: ["docs"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - 01_predictive_ml_service
+        - 02_personalized_search_recommender
+        - 03_agentic_mlops_assistant
+        - Root / docs/
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: doc_types
+    attributes:
+      label: Documents to update
+      options:
+        - label: README.md
+        - label: ARCHITECTURE.md
+        - label: MODEL_CARD.md
+        - label: DATA_CARD.md
+        - label: CHANGELOG.md
+        - label: examples/
+        - label: docs/ (portfolio-level)
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What needs updating?
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: Setup steps verified on clean clone; API examples match current schemas

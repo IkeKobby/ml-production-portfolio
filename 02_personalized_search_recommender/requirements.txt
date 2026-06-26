@@ -1,0 +1,12 @@
+# Core dependencies (mirrors pyproject.toml)
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+pydantic>=2.5.0
+pydantic-settings>=2.1.0
+pandas>=2.1.0
+numpy>=1.26.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# Dev / optional (install with: pip install -e ".[dev]")
+# See pyproject.toml [project.optional-dependencies]

@@ -1,0 +1,82 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Jupyter
+.ipynb_checkpoints/
+*.nbconvert.ipynb
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+secrets/
+
+# Data & models (keep structure, ignore artifacts)
+**/data/raw/*
+**/data/interim/*
+**/data/processed/*
+!**/data/raw/.gitkeep
+!**/data/interim/.gitkeep
+!**/data/processed/.gitkeep
+!**/data/sample/
+**/models/*
+!**/models/.gitkeep
+
+# Reports & logs
+**/reports/figures/*
+**/reports/model_reports/*
+**/reports/monitoring_reports/*
+!**/reports/figures/.gitkeep
+!**/reports/model_reports/.gitkeep
+!**/reports/monitoring_reports/.gitkeep
+*.log
+logs/
+mlruns/
+.mlflow/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+
+# Docker
+.docker/
+
+# Vector DB / cache
+*.index
+*.faiss
+qdrant_storage/
+weaviate_data/

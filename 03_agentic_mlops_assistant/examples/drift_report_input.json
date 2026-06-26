@@ -1,0 +1,20 @@
+{
+  "report_id": "drift_20260619_critical",
+  "drift_detected": true,
+  "features_with_drift": [
+    {
+      "feature": "monthly_charges",
+      "psi": 0.34,
+      "severity": "critical"
+    },
+    {
+      "feature": "contract_type",
+      "psi": 0.22,
+      "severity": "warning"
+    }
+  ],
+  "prediction_drift_score": 0.18,
+  "missingness_rate": 0.045,
+  "reference_period": "2026-01-01 to 2026-03-31",
+  "current_period": "2026-06-01 to 2026-06-18"
+}

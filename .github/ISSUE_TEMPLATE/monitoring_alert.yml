@@ -1,0 +1,64 @@
+name: Monitoring Alert
+description: Report drift, performance degradation, or operational anomaly
+title: "[Monitoring]: "
+labels: ["monitoring"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - 01_predictive_ml_service
+        - 02_personalized_search_recommender
+        - 03_agentic_mlops_assistant
+    validations:
+      required: true
+
+  - type: dropdown
+    id: alert_type
+    attributes:
+      label: Alert type
+      options:
+        - Data drift
+        - Prediction drift
+        - Performance degradation
+        - Latency / availability
+        - Agent decision anomaly
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Alert summary
+      description: What was detected and when?
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Metrics, report paths, or screenshots
+      placeholder: reports/monitoring_reports/drift_20260620.json — monthly_charges PSI 0.32
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options:
+        - Critical — immediate action
+        - High — investigate within 24h
+        - Medium — investigate this week
+        - Low — track in backlog
+    validations:
+      required: true
+
+  - type: textarea
+    id: action
+    attributes:
+      label: Recommended action
+      placeholder: Retrain model; investigate upstream data pipeline; rollback to v0.1.0

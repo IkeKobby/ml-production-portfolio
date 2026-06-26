@@ -1,0 +1,26 @@
+project:
+  name: agentic-mlops-assistant
+  random_seed: 42
+
+agent:
+  mode: rule_based  # rule_based | llm_tool_calling
+  max_tool_calls: 10
+  require_human_approval: true
+
+policies:
+  min_roc_auc: 0.75
+  max_drift_score: 0.15
+  max_performance_drop: 0.05
+  auto_promote: false  # never auto-promote in production
+
+artifacts:
+  mlflow_uri: http://localhost:5000
+  reports_dir: reports/model_reports
+  drift_reports_dir: reports/monitoring_reports
+
+logging:
+  decision_log_dir: reports/monitoring_reports/decisions
+
+api:
+  host: 0.0.0.0
+  port: 8000

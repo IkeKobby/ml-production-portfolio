@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report a bug in code, API, tests, or configuration
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - 01_predictive_ml_service
+        - 02_personalized_search_recommender
+        - 03_agentic_mlops_assistant
+        - Root / cross-project
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: Clear description of what went wrong
+      placeholder: POST /predict returns 500 when monthly_charges is null
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. cd 01_predictive_ml_service
+        2. uvicorn app.main:app --port 8001
+        3. curl -X POST ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: Python 3.11, macOS, branch main
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / stack trace
+      render: shell

@@ -1,0 +1,94 @@
+# Placeholder docker-compose for ML Production Portfolio services.
+# Uncomment and configure services as each project matures.
+
+services:
+  # --- Predictive ML Service (Project 01) ---
+  predictive-api:
+    build:
+      context: ./01_predictive_ml_service
+      dockerfile: Dockerfile
+    ports:
+      - "8001:8000"
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./01_predictive_ml_service/models:/app/models
+    profiles:
+      - predictive
+    # depends_on:
+    #   - postgres
+    #   - mlflow
+
+  # --- Search & Recommender (Project 02) ---
+  recommender-api:
+    build:
+      context: ./02_personalized_search_recommender
+      dockerfile: Dockerfile
+    ports:
+      - "8002:8000"
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=INFO
+    profiles:
+      - recommender
+    # depends_on:
+    #   - postgres
+    #   - qdrant
+
+  # --- Agentic MLOps Assistant (Project 03) ---
+  mlops-agent-api:
+    build:
+      context: ./03_agentic_mlops_assistant
+      dockerfile: Dockerfile
+    ports:
+      - "8003:8000"
+    environment:
+      - APP_ENV=development
+      - LOG_LEVEL=INFO
+    profiles:
+      - mlops-agent
+    # depends_on:
+    #   - mlflow
+
+  # --- Shared Infrastructure (uncomment when ready) ---
+  # postgres:
+  #   image: postgres:16-alpine
+  #   environment:
+  #     POSTGRES_USER: mlportfolio
+  #     POSTGRES_PASSWORD: changeme
+  #     POSTGRES_DB: mlportfolio
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+  # mlflow:
+  #   image: ghcr.io/mlflow/mlflow:v2.16.0
+  #   command: mlflow server --host 0.0.0.0 --port 5000
+  #   ports:
+  #     - "5000:5000"
+  #   volumes:
+  #     - mlflow_data:/mlflow
+
+  # qdrant:
+  #   image: qdrant/qdrant:latest
+  #   ports:
+  #     - "6333:6333"
+  #   volumes:
+  #     - qdrant_data:/qdrant/storage
+
+  # prometheus:
+  #   image: prom/prometheus:latest
+  #   ports:
+  #     - "9090:9090"
+
+  # grafana:
+  #   image: grafana/grafana:latest
+  #   ports:
+  #     - "3000:3000"
+
+# volumes:
+#   postgres_data:
+#   mlflow_data:
+#   qdrant_data:

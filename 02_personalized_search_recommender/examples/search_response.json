@@ -1,0 +1,36 @@
+{
+  "query": "transformer architecture attention mechanism",
+  "results": [
+    {
+      "item_id": "paper_001",
+      "title": "Attention Is All You Need",
+      "item_type": "paper",
+      "score": 0.94
+    },
+    {
+      "item_id": "course_003",
+      "title": "CS224N: NLP with Deep Learning",
+      "item_type": "course",
+      "score": 0.81
+    },
+    {
+      "item_id": "repo_007",
+      "title": "minGPT — Minimal GPT Implementation",
+      "item_type": "repo",
+      "score": 0.76
+    },
+    {
+      "item_id": "job_012",
+      "title": "ML Engineer Intern — NLP Team",
+      "item_type": "job",
+      "score": 0.68
+    },
+    {
+      "item_id": "dataset_004",
+      "title": "WikiText-103 Language Modeling Corpus",
+      "item_type": "dataset",
+      "score": 0.62
+    }
+  ],
+  "count": 5
+}

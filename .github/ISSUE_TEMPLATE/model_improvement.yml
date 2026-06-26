@@ -1,0 +1,51 @@
+name: Model Improvement
+description: Propose a model, feature, or evaluation improvement
+title: "[Model]: "
+labels: ["model", "enhancement"]
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options:
+        - 01_predictive_ml_service
+        - 02_personalized_search_recommender
+        - 03_agentic_mlops_assistant
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Business / product motivation
+      description: Why does this improvement matter?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Algorithm, features, data, or evaluation change
+      placeholder: Replace logistic regression with LightGBM; add calibration analysis
+    validations:
+      required: true
+
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Success metrics
+      placeholder: ROC-AUC ≥ 0.85; NDCG@10 +5% vs baseline
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Implementation checklist
+      options:
+        - label: Update training pipeline
+        - label: Update evaluation script
+        - label: Update MODEL_CARD.md
+        - label: Update CHANGELOG.md
+        - label: Add or update tests

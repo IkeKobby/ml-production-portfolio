@@ -1,0 +1,11 @@
+customer_id,tenure,monthly_charges,total_charges,contract_type,internet_service,payment_method,churn
+C001,12,79.5,950.0,Month-to-month,Fiber optic,Electronic check,1
+C002,24,55.0,1320.0,One year,DSL,Mailed check,0
+C003,6,89.9,540.0,Month-to-month,Fiber optic,Credit card,1
+C004,36,45.0,1620.0,Two year,DSL,Bank transfer,0
+C005,3,95.0,285.0,Month-to-month,Fiber optic,Electronic check,1
+C006,48,30.0,1440.0,Two year,No,Mailed check,0
+C007,18,65.0,1170.0,One year,DSL,Credit card,0
+C008,9,100.0,900.0,Month-to-month,Fiber optic,Electronic check,1
+C009,60,25.0,1500.0,Two year,No,Bank transfer,0
+C010,15,70.0,1050.0,One year,DSL,Mailed check,0

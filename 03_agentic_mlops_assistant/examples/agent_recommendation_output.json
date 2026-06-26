@@ -1,0 +1,9 @@
+{
+  "action": "promote",
+  "rationale": "ROC-AUC 0.8200 meets threshold 0.75; no data drift detected",
+  "requires_human_approval": true,
+  "confidence": 0.8,
+  "model_decision": "promote",
+  "drift_decision": "no_action",
+  "production_risk_summary": "No critical risks identified"
+}

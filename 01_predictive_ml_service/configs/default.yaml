@@ -1,0 +1,82 @@
+# Default configuration for predictive ML service
+# Domain can be swapped (churn, loan default, healthcare ops, student success)
+
+project:
+  name: predictive-ml-service
+  domain: customer_churn_prediction
+  random_seed: 42
+
+data:
+  target_column: churn
+  id_column: customer_id
+  raw_path: data/raw
+  processed_path: data/processed
+  sample_path: data/sample/sample_churn.csv
+  validation:
+    max_missing_rate: 0.3
+    required_columns:
+      - tenure
+      - monthly_charges
+      - total_charges
+      - contract_type
+      - churn
+
+features:
+  numeric:
+    - tenure
+    - monthly_charges
+    - total_charges
+  categorical:
+    - contract_type
+    - internet_service
+    - payment_method
+  # TODO: add feature engineering config (bins, interactions)
+
+training:
+  test_size: 0.2
+  val_size: 0.1
+  model_candidates:
+    - logistic_regression
+    - random_forest
+    - xgboost
+    - lightgbm
+  default_model: logistic_regression
+  hyperparameters:
+    logistic_regression:
+      C: 1.0
+      max_iter: 1000
+    random_forest:
+      n_estimators: 100
+      max_depth: 8
+
+evaluation:
+  metrics:
+    - roc_auc
+    - f1
+    - precision
+    - recall
+    - accuracy
+  calibration_bins: 10
+  subgroup_columns:
+    - contract_type
+  report_dir: reports/model_reports
+
+inference:
+  model_path: models/champion/model.joblib
+  probability_threshold: 0.5
+
+monitoring:
+  reference_data_path: data/processed/reference_features.parquet
+  drift_threshold: 0.1
+  performance_window_days: 7
+  alert_email: ""  # TODO: configure for production
+
+registry:
+  backend: mlflow  # mlflow | local
+  model_name: churn_predictor
+  stage: Staging
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  max_batch_size: 1000

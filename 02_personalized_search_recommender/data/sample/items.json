@@ -1,0 +1,50 @@
+[
+  {
+    "item_id": "paper_001",
+    "title": "Attention Is All You Need",
+    "item_type": "research_paper",
+    "description": "Foundational transformer architecture paper for sequence modeling.",
+    "tags": "transformers,nlp,deep learning",
+    "url": "https://arxiv.org/abs/1706.03762"
+  },
+  {
+    "item_id": "job_001",
+    "title": "ML Engineer Intern — Recommender Systems",
+    "item_type": "internship",
+    "description": "Build ranking and retrieval models for personalization team.",
+    "tags": "ml engineer,internship,recommender systems",
+    "url": "https://example.com/jobs/ml-intern"
+  },
+  {
+    "item_id": "repo_001",
+    "title": "pytorch/examples",
+    "item_type": "github_repo",
+    "description": "Official PyTorch examples for computer vision and NLP.",
+    "tags": "pytorch,deep learning,examples",
+    "url": "https://github.com/pytorch/examples"
+  },
+  {
+    "item_id": "course_001",
+    "title": "Fast.ai Practical Deep Learning",
+    "item_type": "course",
+    "description": "Hands-on deep learning course with top-down teaching approach.",
+    "tags": "course,deep learning,fastai",
+    "url": "https://course.fast.ai"
+  },
+  {
+    "item_id": "dataset_001",
+    "title": "MS MARCO Passage Ranking",
+    "item_type": "dataset",
+    "description": "Large-scale passage ranking dataset for information retrieval research.",
+    "tags": "ir,dataset,ranking",
+    "url": "https://microsoft.github.io/msmarco/"
+  },
+  {
+    "item_id": "cfp_001",
+    "title": "NeurIPS 2026 Call for Papers",
+    "item_type": "conference_cfp",
+    "description": "Submit ML research papers to NeurIPS conference.",
+    "tags": "conference,cfp,neurips",
+    "url": "https://www.example.com/neurips-cfp"
+  }
+]

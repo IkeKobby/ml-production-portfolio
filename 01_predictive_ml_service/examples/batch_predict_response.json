@@ -1,0 +1,17 @@
+{
+  "predictions": [
+    {
+      "prediction": 1,
+      "probability": 0.734,
+      "label": "churn",
+      "mock": false
+    },
+    {
+      "prediction": 0,
+      "probability": 0.182,
+      "label": "no_churn",
+      "mock": false
+    }
+  ],
+  "count": 2
+}

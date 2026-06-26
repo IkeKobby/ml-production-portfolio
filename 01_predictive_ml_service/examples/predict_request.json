@@ -1,0 +1,10 @@
+{
+  "features": {
+    "tenure": 12,
+    "monthly_charges": 79.5,
+    "total_charges": 950.0,
+    "contract_type": "Month-to-month",
+    "internet_service": "Fiber optic",
+    "payment_method": "Electronic check"
+  }
+}

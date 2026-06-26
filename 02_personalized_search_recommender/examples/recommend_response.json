@@ -1,0 +1,36 @@
+{
+  "user_id": "user_42",
+  "recommendations": [
+    {
+      "item_id": "paper_002",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers",
+      "item_type": "paper",
+      "score": 0.89
+    },
+    {
+      "item_id": "cfp_001",
+      "title": "NeurIPS 2026 — Call for Papers",
+      "item_type": "cfp",
+      "score": 0.85
+    },
+    {
+      "item_id": "repo_003",
+      "title": "Hugging Face Transformers",
+      "item_type": "repo",
+      "score": 0.82
+    },
+    {
+      "item_id": "job_008",
+      "title": "Applied Scientist — Recommendation Systems",
+      "item_type": "job",
+      "score": 0.77
+    },
+    {
+      "item_id": "course_001",
+      "title": "Fast.ai Practical Deep Learning",
+      "item_type": "course",
+      "score": 0.74
+    }
+  ],
+  "count": 5
+}

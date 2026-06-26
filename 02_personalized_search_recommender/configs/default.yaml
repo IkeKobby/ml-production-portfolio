@@ -1,0 +1,48 @@
+project:
+  name: personalized-search-recommender
+  domain: ai_ml_ds_discovery
+  random_seed: 42
+
+data:
+  item_catalog_path: data/sample/items.json
+  item_types:
+    - research_paper
+    - job
+    - internship
+    - dataset
+    - github_repo
+    - course
+    - conference_cfp
+
+retrieval:
+  default_top_k: 10
+  keyword_weight: 0.4
+  vector_weight: 0.6
+  embedding_model: sentence-transformers/all-MiniLM-L6-v2
+  index_path: models/vector_index.faiss
+
+ranking:
+  model: heuristic  # heuristic | ltr
+  freshness_boost: 0.1
+  diversity_penalty: 0.05
+
+personalization:
+  profile_decay_days: 30
+  cold_start_strategy: popular  # popular | content_based
+
+evaluation:
+  metrics:
+    - precision_at_k
+    - recall_at_k
+    - map
+    - mrr
+    - ndcg
+  k_values: [5, 10, 20]
+
+monitoring:
+  latency_p95_ms: 100
+  min_diversity_score: 0.3
+
+api:
+  host: 0.0.0.0
+  port: 8000
