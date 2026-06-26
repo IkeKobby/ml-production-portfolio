@@ -23,7 +23,9 @@ def main() -> None:
     config = load_config(args.config)
     monitor_cfg = config.get("monitoring", {})
     data_cfg = config.get("data", {})
-    processed_default = Path(data_cfg.get("processed_path", "data/processed")) / "churn_train.parquet"
+    processed_default = (
+        Path(data_cfg.get("processed_path", "data/processed")) / "churn_train.parquet"
+    )
 
     reference_path = args.reference or monitor_cfg.get(
         "reference_data_path", "data/processed/reference.parquet"

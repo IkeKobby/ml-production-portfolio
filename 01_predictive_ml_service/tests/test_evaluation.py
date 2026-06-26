@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-import joblib
-
 from src.data.ingest import generate_sample_churn_dataset
 from src.evaluation.evaluate import evaluate_model
 from src.evaluation.reports import build_report_payload, generate_evaluation_report

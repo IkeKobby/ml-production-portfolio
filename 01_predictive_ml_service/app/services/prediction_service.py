@@ -70,7 +70,9 @@ class PredictionService:
             "model_loaded": self.model_loaded,
             "feature_schema": feature_schema,
             "threshold": self.threshold,
-            "version": self.metadata.get("version", self.config.get("project", {}).get("version", "0.2")),
+            "version": self.metadata.get(
+                "version", self.config.get("project", {}).get("version", "0.2")
+            ),
             "training_timestamp": self.metadata.get("training_timestamp"),
             "metrics": val_metrics,
             "metadata": {

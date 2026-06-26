@@ -26,7 +26,9 @@ def main() -> None:
     setup_logging()
     config = load_config(args.config)
     data_cfg = config.get("data", {})
-    processed_default = Path(data_cfg.get("processed_path", "data/processed")) / "churn_train.parquet"
+    processed_default = (
+        Path(data_cfg.get("processed_path", "data/processed")) / "churn_train.parquet"
+    )
     input_path = args.input or str(processed_default)
 
     if not Path(args.model).exists():

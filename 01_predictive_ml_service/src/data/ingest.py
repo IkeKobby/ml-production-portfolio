@@ -80,7 +80,9 @@ def generate_sample_churn_dataset(
             "churn": churn,
         }
     )
-    logger.info("Generated synthetic churn dataset: %d rows, churn_rate=%.2f%%", n_rows, churn.mean() * 100)
+    logger.info(
+        "Generated synthetic churn dataset: %d rows, churn_rate=%.2f%%", n_rows, churn.mean() * 100
+    )
     return df
 
 

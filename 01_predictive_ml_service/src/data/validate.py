@@ -12,9 +12,7 @@ from src.utils.logging import get_logger
 logger = get_logger(__name__)
 
 # Columns that would leak target information if used as features
-DEFAULT_LEAKAGE_COLUMNS = frozenset(
-    {"churn", "is_churn", "churned", "churn_label", "target", "y"}
-)
+DEFAULT_LEAKAGE_COLUMNS = frozenset({"churn", "is_churn", "churned", "churn_label", "target", "y"})
 
 
 @dataclass
@@ -92,9 +90,7 @@ def validate_dataset(
     missing_rates = df.isnull().mean()
     high_missing = missing_rates[missing_rates > max_missing_rate]
     for col, rate in high_missing.items():
-        warnings.append(
-            f"Column '{col}' missing rate {rate:.2%} exceeds {max_missing_rate:.0%}"
-        )
+        warnings.append(f"Column '{col}' missing rate {rate:.2%} exceeds {max_missing_rate:.0%}")
 
     stats: dict[str, Any] = {
         "n_rows": len(df),

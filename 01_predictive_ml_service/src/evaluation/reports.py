@@ -37,9 +37,7 @@ def build_report_payload(
         "target_column": metadata.get("target_column"),
         "feature_columns": metadata.get("feature_columns", []),
         "model_comparison": metadata.get("comparison", []),
-        "subgroups": {
-            k: v for k, v in results.items() if k.startswith("subgroup_")
-        },
+        "subgroups": {k: v for k, v in results.items() if k.startswith("subgroup_")},
     }
 
 

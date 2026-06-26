@@ -51,4 +51,7 @@ def test_predict_without_model_returns_503(
     with TestClient(app) as test_client:
         response = test_client.post("/predict", json={"features": sample_features})
     assert response.status_code == 503
-    assert "run_training" in response.json()["detail"].lower() or "not found" in response.json()["detail"].lower()
+    assert (
+        "run_training" in response.json()["detail"].lower()
+        or "not found" in response.json()["detail"].lower()
+    )

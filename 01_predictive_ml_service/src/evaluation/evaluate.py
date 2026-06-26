@@ -52,9 +52,7 @@ def evaluate_model(
     subgroup_cols = eval_cfg.get("subgroup_columns", [])
     for col in subgroup_cols:
         if col in df.columns:
-            results[f"subgroup_{col}"] = compute_subgroup_metrics(
-                y.values, y_pred, df[col].values
-            )
+            results[f"subgroup_{col}"] = compute_subgroup_metrics(y.values, y_pred, df[col].values)
 
     logger.info("Evaluation complete | ROC-AUC=%s", overall.get("roc_auc"))
     return results
