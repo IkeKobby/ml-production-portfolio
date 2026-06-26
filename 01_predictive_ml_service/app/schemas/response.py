@@ -15,6 +15,9 @@ class PredictionResponse(BaseModel):
         ..., ge=0.0, le=1.0, description="Predicted probability of positive class"
     )
     label: str = Field(..., description="Human-readable prediction label")
+    model_name: str = Field(default="churn_predictor")
+    model_version: str = Field(default="unknown")
+    explanation: str = Field(default="placeholder")
     mock: bool = Field(default=False, description="True if using placeholder model")
 
 
@@ -33,5 +36,7 @@ class ModelInfoResponse(BaseModel):
     model_loaded: bool
     feature_schema: list[str]
     threshold: float
-    version: str = "0.1.0"
+    version: str = "0.2-predictive-baseline"
+    training_timestamp: str | None = None
+    metrics: dict[str, Any] = Field(default_factory=dict)
     metadata: dict[str, Any] = Field(default_factory=dict)

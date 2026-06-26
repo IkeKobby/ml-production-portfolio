@@ -5,6 +5,7 @@ project:
   name: predictive-ml-service
   domain: customer_churn_prediction
   random_seed: 42
+  version: "0.2-predictive-baseline"
 
 data:
   target_column: churn
@@ -12,7 +13,10 @@ data:
   raw_path: data/raw
   processed_path: data/processed
   sample_path: data/sample/sample_churn.csv
+  generator:
+    n_rows: 2000
   validation:
+    min_rows: 50
     max_missing_rate: 0.3
     required_columns:
       - tenure
@@ -30,7 +34,9 @@ features:
     - contract_type
     - internet_service
     - payment_method
-  # TODO: add feature engineering config (bins, interactions)
+  engineered_numeric:
+    - charges_per_tenure
+    - avg_monthly_spend
 
 training:
   test_size: 0.2
@@ -38,8 +44,6 @@ training:
   model_candidates:
     - logistic_regression
     - random_forest
-    - xgboost
-    - lightgbm
   default_model: logistic_regression
   hyperparameters:
     logistic_regression:
@@ -63,16 +67,18 @@ evaluation:
 
 inference:
   model_path: models/champion/model.joblib
+  metadata_path: models/champion/metadata.json
   probability_threshold: 0.5
 
 monitoring:
-  reference_data_path: data/processed/reference_features.parquet
+  reference_data_path: data/processed/reference.parquet
+  report_dir: reports/monitoring_reports
   drift_threshold: 0.1
   performance_window_days: 7
   alert_email: ""  # TODO: configure for production
 
 registry:
-  backend: mlflow  # mlflow | local
+  backend: local  # mlflow | local
   model_name: churn_predictor
   stage: Staging
 

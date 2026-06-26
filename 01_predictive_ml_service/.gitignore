@@ -1,0 +1,30 @@
+# Local generated artifacts (see also repo-root .gitignore)
+# Reproduce with: python scripts/run_ingestion.py --generate && python scripts/run_training.py
+
+# Processed datasets
+data/raw/*
+!data/raw/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Trained models (keep folder structure only)
+models/champion/*
+!models/champion/.gitkeep
+models/experiments/
+*.joblib
+*.pkl
+*.pickle
+
+# Timestamped reports (examples/ JSON files are committed)
+reports/model_reports/*
+!reports/model_reports/.gitkeep
+reports/monitoring_reports/*
+!reports/monitoring_reports/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
+
+# Runtime logs
+logs/
+*.log

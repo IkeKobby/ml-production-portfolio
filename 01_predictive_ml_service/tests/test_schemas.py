@@ -30,4 +30,6 @@ def test_prediction_response_validates_probability_bounds() -> None:
             prediction=1,
             probability=1.5,
             label="churn",
+            model_name="test",
+            model_version="0.2",
         )

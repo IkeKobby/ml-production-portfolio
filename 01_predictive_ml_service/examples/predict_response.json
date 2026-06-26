@@ -1,6 +1,9 @@
 {
-  "prediction": 1,
-  "probability": 0.734,
-  "label": "churn",
+  "prediction": 0,
+  "probability": 0.498,
+  "label": "no_churn",
+  "model_name": "logistic_regression",
+  "model_version": "0.2-predictive-baseline",
+  "explanation": "placeholder — integrate SHAP or feature attributions later",
   "mock": false
 }
